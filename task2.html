@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Counter</title>
+  <style>
+      body {
+      transition: background 0.4s ease;
+       display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, #8e9eab, #eef2f3);
+      font-family: Arial, sans-serif;
+    }
+
+    #child{
+      display: flex;
+      width: auto;
+      height: auto;
+      margin-top: 40px;
+      border-radius: 15px;
+
+    
+    }
+
+    #output{
+      width: 150px;
+      height: 50px;
+      padding: 5px;
+       background: rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+       border-radius: 20px;
+       margin-right: 50px;
+    }
+
+    #words{
+         width: 150px;
+      height: 50px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+      justify-content: center;
+      align-items: center;
+       border-radius: 20px;
+         margin-right: 50px;
+    }
+
+    
+    #para1{
+         width: 150px;
+      height: 50px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+      font-size: 16px;
+       justify-content: center;
+      align-items: center;
+       border-radius: 20px;
+         margin-right: 50px;
+    }
+
+    
+    #para2{
+         width: 150px;
+      height: 50px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 40px;
+       justify-content: center space-around;
+      align-items: center;
+      border-radius: 20px;
+        margin-right: 50px;
+    }
+    
+    .box{
+         width: 500px;
+      height: 250px;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      resize: none;
+      outline: none;
+      justify-content: center;
+      align-items: center;
+      margin-left: 150px;
+
+    }
+
+    .glass-box {
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+     .box:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+    }
+
+
+
+
+    
+  </style>
+</head>
+<body>
+<div id="glass-box">
+<textarea id="text" class="box" rows="5" cols="30" placeholder="Type here..."></textarea>
+<audio id="audio1" src="audio/wrong-47985.mp3"></audio>
+<audio id="audio2" src="audio/applause-383901 (1).mp3"></audio>
+<audio id="audio3" src="audio/boo-6377.mp3"></audio>
+<div id="child">
+<p id="output">Character:</p>
+&nbsp;&nbsp;
+     <p id="words">words:</p>
+     &nbsp;&nbsp;
+  <p id="para1">Remaining characters: <span id="remaining">3000</span></p>
+  &nbsp;&nbsp;
+  <p id="para2">remaining words: <span id="rewords">5000</span></p>
+  &nbsp;&nbsp;
+</div>
+</div>
+  
+  
+  
+
+  <script>
+    const textArea = document.getElementById("text");
+    const output = document.getElementById("output");
+    const remaining = document.getElementById("remaining");
+      const maxLength = 3000;
+      const remainingwords = document.getElementById("rewords");
+      const maxword = 5000;
+      const ta = document.getElementById("text")
+      const audio1 = document.getElementById("audio1")
+      const audio2 = document.getElementById("audio2")
+      const audio3 = document.getElementById("audio3")
+      
+ 
+
+
+      
+
+
+    textArea.addEventListener("input", () => {
+      const text = textArea.value;
+      const charCount = text.length;
+      const wordCount = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+      const currentLength = textArea.value.length;
+      const remainingChars = maxLength - currentLength;
+       ta.addEventListener('paste', (even) => {
+        audio1.play();
+      setTimeout(() => {
+        ta.disabled = true;
+      }, 0);
+
+      
+    
+    });
+
+    textArea.addEventListener("input", () => {
+      const charactercount = textArea.value.length;
+      if(charactercount >= 20 && !played){
+        audio2.play();
+        played = true;
+      }
+      if(charactercount < 20){
+        played = false;
+      }
+    });
+
+
+    textArea.addEventListener("input", () => {
+      const charCount = textArea.value.length;
+      if(charCount >= 40 && !played){
+        audio3.play();
+        played = true;
+      }
+      if(charCount < 40){
+        played = false;
+      }
+    });
+
+      
+    
+      
+let ww = text.split(" ").length
+console.log(ww)
+
+let er = text.split(" ").word
+console.log(maxword-ww)
+
+
+
+
+
+    
+
+      output.innerHTML = `Characters:${charCount} `;
+      words.innerHTML = `Words: ${wordCount}`;
+      remaining.innerHTML = maxLength - currentLength;
+      rewords.innerHTML = maxword - ww;
+    });
+
+     text.addEventListener("keypress", () => {
+      const randomColor = `hsl(${Math.floor(Math.random() * 360)}, 70%, 80%)`;
+      document.body.style.background = randomColor;
+    });
+  </script>
+
+</body>
+</html>
+
+
